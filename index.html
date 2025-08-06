@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Showcase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #3a1c71, #d76d77, #ffaf7b);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1, h2 { text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+    .search-box { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    input { padding: 8px; width: 200px; border-radius: 5px; border: none; }
+    button { padding: 8px 16px; border: none; border-radius: 5px; background: #ff9933; color: white; cursor: pointer; }
+    button:hover { background: #ff6600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .card { background: rgba(255,255,255,0.9); color: black; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    .wiki { background: rgba(255,255,255,0.9); color: black; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    .author { background: rgba(0,0,0,0.7); padding: 15px; border-radius: 10px; margin-top: 30px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Guitar Showcase</h1>  <!-- Section 1: Iconic Guitars -->  <section>
+    <h2>Iconic Guitars</h2>
+    <div class="search-box">
+      <input type="text" id="brandSearch" placeholder="Search brand...">
+      <button onclick="searchBrands()">Search</button>
+    </div>
+    <div id="brandGrid" class="grid"></div>
+  </section>  <!-- Section 2: Guitar Wikipedia -->  <section>
+    <h2>Guitar History & Wikipedia</h2>
+    <div class="wiki">
+      <p>The guitar is one of the most influential instruments in music history. Originating centuries ago, it evolved from early stringed instruments like the lute. Over time, it has become a central figure in genres ranging from classical to rock.</p>
+      <p>Brands like Fender, Gibson, and Ibanez have shaped modern music with their innovative designs. Each brand brought something new to the table, whether it be unique tones, shapes, or playability that inspired countless musicians worldwide.</p>
+      <p>Today, guitars come in many shapes and sizes, from acoustic to electric, and continue to inspire creativity. They remain a symbol of expression, passion, and musical evolution for generations.</p>
+    </div>
+  </section>  <!-- Section 3: Author Info -->  <section class="author">
+    <h2>About the Creator</h2>
+    <p>Hi! My name is <strong>Rehan</strong>. I'm a 13-year-old beginner programmer learning coding step by step. This project was created by me with the help of ChatGPT.</p>
+  </section><script>
+const guitarBrands = {
+  Fender: ["Stratocaster", "Telecaster", "Jaguar"],
+  Gibson: ["Les Paul", "SG", "ES-335"],
+  Ibanez: ["RG550", "JEM", "AZ Series"]
+};
+
+function displayBrands(filter = "") {
+  const grid = document.getElementById('brandGrid');
+  grid.innerHTML = '';
+  Object.keys(guitarBrands).forEach(brand => {
+    if (brand.toLowerCase().includes(filter.toLowerCase())) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      let guitars = guitarBrands[brand].map(g => `<p>${g}</p>`).join('');
+      card.innerHTML = `<h3>${brand}</h3>${guitars}`;
+      grid.appendChild(card);
+    }
+  });
+}
+
+function searchBrands() {
+  const term = document.getElementById('brandSearch').value.trim();
+  displayBrands(term);
+}
+
+displayBrands();
+</script></body>
+</html>
